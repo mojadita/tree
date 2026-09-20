@@ -66,7 +66,7 @@ main(int argc, char **argv)
 
     case 1:
         print_stat_head(flags);
-		process(*argv, cs_neck[cs], cs_empty[cs]);
+		process(argv[0], cs_neck[cs], cs_empty[cs]);
 		break;
 
     default: {

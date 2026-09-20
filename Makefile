@@ -8,6 +8,8 @@ targets          = tree
 toclean          = $(targets)
 all_srcs         =
 
+OS              != uname -s
+
 prefix          ?= /usr/local
 exec_prefix     ?= $(prefix)
 bindir          ?= $(prefix)/bin
@@ -15,12 +17,18 @@ rootdatadir     ?= $(prefix)
 datadir         ?= $(rootdatadir)/share
 mandir          ?= $(rootdatadir)/man
 man1dir         ?= $(mandir)/man1
-own             ?= $(shell id -nu)
-grp             ?= $(shell id -ng)
-xmod            ?= 755
-fmod            ?= 644
-dmod            ?= 755
-manpg            = tree.1.gz
+own-FreeBSD     ?= -o root
+own-GNU/Linux   ?= -o bin
+own-Cygwin      ?=
+own             ?= $(own-$(OS))
+grp-FreeBSD     ?= -g wheel
+grp-GNU/Linux   ?= -g bin
+grp             ?= $(grp-$(OS))
+grp-Cygwin      ?=
+xmod            ?= -m 755
+fmod            ?= -m 644
+dmod            ?= -m 755
+manpg           ?= tree.1.gz
 toclean         += $(manpg)
 
 RM              ?= rm -f
@@ -34,6 +42,8 @@ tree_ldfl        =
 toclean         += $(tree_objs)
 all_srcs        += $(tree_objs:.o=.c)
 
+to_install      += $(bindir)/tree $(man1dir)/$(manpg)
+
 .SUFFIXES: .1 .1.gz
 
 all: $(targets)
@@ -41,16 +51,18 @@ clean:
 	$(RM) $(toclean)
 depend:
 	mkdep $(all_srcs)
+install: $(to_install)
+
 install: $(targets) $(manpg) $(bindir) $(man1dir)
-	-$(INSTALL) -o $(own) -g $(grp) -m $(xmod) tree $(bindir)/tree
-	-$(INSTALL) -o $(own) -g $(grp) -m $(fmod) $(manpg) $(man1dir)/$(manpg)
 
-$(bindir) $(man1dir):
-	-$(INSTALL) -o $(own) -g $(grp) -m $(dmod) -d $@
+$(bindir)/tree: $(@:T)
+	-$(INSTALL) $(own) $(grp) $(xmod) $(@:T) $@
 
-deinstall:
-	-$(RM) $(bindir)/tree
-	-$(RM) $(man1dir)/$(manpg)
+$(man1dir)/$(manpg): $(@:T)
+	-$(INSTALL) $(own) $(grp) $(fmod) $(manpg) $(man1dir)/$(manpg)
+
+deinstall remove uninstall:
+	-$(RM) $(to_install)
 
 tree: $(tree_deps) $(tree_objs)
 	$(CC) -o $@ $(LDFLAGS) $($@_ldfl) $($@_objs) $($@_libs)
