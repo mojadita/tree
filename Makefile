@@ -13,8 +13,8 @@ OS              != uname -s
 prefix          ?= /usr/local
 exec_prefix     ?= $(prefix)
 bindir          ?= $(prefix)/bin
-rootdatadir     ?= $(prefix)
-datadir         ?= $(rootdatadir)/share
+rootdatadir     ?= $(prefix)/share
+datadir         ?= $(rootdatadir)
 mandir          ?= $(rootdatadir)/man
 man1dir         ?= $(mandir)/man1
 own-FreeBSD     ?= -o root
@@ -51,9 +51,8 @@ clean:
 	$(RM) $(toclean)
 depend:
 	mkdep $(all_srcs)
-install: $(to_install)
 
-install: $(targets) $(manpg) $(bindir) $(man1dir)
+install: $(bindir)/tree $(man1dir)/$(manpg)
 
 $(bindir)/tree: $(@:T)
 	-$(INSTALL) $(own) $(grp) $(xmod) $(@:T) $@
