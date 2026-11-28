@@ -1,11 +1,39 @@
 /* tree.h -- global definitions for all modules.
- * Author: Luis Colorado <luiscoloradourcola@gmail.com>
- * Date: Sun Jun  7 14:08:45 EEST 2020
- * Copyright: (C) 2020 Luis colorado.  All rights reserved.
- * License: BSD.
+ *
+ * Date      : Sun Jun  7 14:08:45 EEST 2020
+ * Author    : Luis Colorado <luiscoloradourcola@gmail.com>
+ * Copyright : (C) 2020 Luis Colorado.   All rights reserved.
+ * License   : BSD v3
+ *
+ * Redistribution and use in source and binary forms, with or
+ * without modification, are permitted provided that the following
+ * conditions are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above
+ *    copyright notice, this list of conditions and the following
+ *    disclaimer in the documentation and/or other materials
+ *    provided with the distribution.
+ * 3. The names of the authors may not be used to endorse or promote
+ *    products derived from this software without specific prior
+ *    written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS
+ * IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+ * FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE
+ * AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+ * INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+ * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+ * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-#ifndef _TREE_H
-#define _TREE_H
+#ifndef TREE_H_df714b7e_930d_452d_8ec1_80f224daec6a
+#define TREE_H_df714b7e_930d_452d_8ec1_80f224daec6a
 
 #define F(_fmt) __FILE__":%d:%s:"_fmt,__LINE__,__func__
 
@@ -49,4 +77,4 @@
 
 extern int flags; /* config flags */
 
-#endif /* _TREE_H */
+#endif /* TREE_H_df714b7e_930d_452d_8ec1_80f224daec6a */
