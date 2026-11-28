@@ -4,7 +4,7 @@
 # Copyright: (C) 2020 Luis Colorado.  All rights reserved.
 # License: BSD.
 
-targets          = tree
+targets          = tree tree.1.gz
 toclean          = $(targets)
 all_srcs         =
 
