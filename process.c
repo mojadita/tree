@@ -96,14 +96,14 @@ static char *
 print_path(char *buf, size_t sz)
 {
     char *sep = "", *saved_buf = buf;
-    size_t n;
-    for (int i = 0; i < path_n; i++) {
+    int n;
+    for (size_t i = 0; i < path_n && sz > 0; i++) {
         n = snprintf(buf, sz, "%s%s", sep, path[i]);
         sep = "/";
-        if (n > 0) {
-            buf += n;
-            sz -= n;
-        }
+        if (n < 0 || (size_t)n >= sz)
+            break;
+        buf += n;
+        sz -= (size_t)n;
     }
     return saved_buf;
 } /* print_path */
